@@ -41,7 +41,7 @@
     <module>services/user-service</module>
     <module>services/workspace-service</module>
     <module>services/file-service</module>
-    <!-- <module>services/password-service</module> -->
+    <module>services/planning-service</module>
     <module>services/email-service</module>
 
     <!-- cross-service tests (E2E/system) -->
