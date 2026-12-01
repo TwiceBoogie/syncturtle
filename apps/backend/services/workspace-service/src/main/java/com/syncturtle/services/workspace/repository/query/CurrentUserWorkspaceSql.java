@@ -45,9 +45,12 @@ public final class CurrentUserWorkspaceSql {
                 ON owner.id = workspace.owner_id
             """;
 
+    // Keep these literals aligned with WorkspaceRoleCodes; @Query needs a constant
+    // expression.
     public static final String WHERE_CURRENT_USER_CAN_ACCESS_WORKSPACE = """
             WHERE member.member_id = :currentUserId
                 AND member.is_active = true
+                AND member.role IN (5, 15, 20)
                 AND member.deleted_at IS NULL
                 AND workspace.deleted_at IS NULL
             """;

@@ -28,8 +28,7 @@ public class UserWorkspaceController {
     @GetMapping("/me/workspaces")
     public ResponseEntity<List<WorkspaceResponse>> getCurrentUserWorkspace(@CurrentUser UUID currentUserId) {
         return ResponseEntity.ok()
-                .cacheControl(privateUserCache())
-                .varyBy(HttpHeaders.COOKIE)
+                .cacheControl(CacheControl.noStore())
                 .body(workspaceService.getCurrentUserWorkspaces(currentUserId));
     }
 
